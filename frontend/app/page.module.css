@@ -1,0 +1,222 @@
+html,
+body {
+  overflow: hidden;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.main {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 50px;
+}
+
+.contentContainer {
+  display: flex;
+  flex-direction: row;
+  margin-top: 50px;
+  gap: 10px;
+}
+
+.title {
+  margin-top: 5vh;
+  font-size: 50px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+.titleContainer {
+  text-align: center;
+}
+
+.logo {
+  font-family: var(--font-inter);
+  font-weight: 800;
+  background: linear-gradient(45deg, #ffffff, #ffffff, #ffffff, #95f3fa);
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientLoop 10s infinite;
+  display: inline-block;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.mainContent {
+  margin-top: 50px;
+  justify-content: center;
+  gap: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.feature {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  height: 55vh;
+  width: 28vw;
+  background: linear-gradient(180deg, #000000, #2c2c2c69);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, background-color 0.3s ease, border 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+  
+.feature img {
+  width: 20vw;
+  height: 30vh;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid #e7e7e75f;
+}
+
+.feature:hover {
+  background-color: #1f1f1fe1;
+  transform: scale(1.05);
+}
+
+.feature h3 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 20px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.feature p {
+  font-size: 16px;
+  font-weight: 400;
+  color: #cccccc;
+  margin: 0 20px 20px;
+}
+
+.feature:hover h3 {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+
+.header {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 40px;
+  margin-top: 25vh;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.tile {
+  background: linear-gradient(180deg, #000000, #2c2c2c69);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  transition: transform 0.3s ease, background-color 0.3s ease, border 0.3s ease;
+}
+
+.tile:hover {
+  background-color: #1f1f1fe1;
+  transform: scale(1.05);
+}
+
+.tile h2 {
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.tile p,
+.tile ul {
+  font-size: 16px;
+  color: #cccccc;
+  margin-bottom: 10px;
+}
+
+.tile ul {
+  padding-left: 20px;
+}
+
+.tileCreatedBy {
+  grid-column: span 2;
+  text-align: center;
+  font-size: 20px; 
+  font-weight: bold;
+  color: #ffffff;
+  padding-top: 30px;
+}
+
+.page {
+  opacity: 0;
+  animation: fadeIn 0.75s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.contentContainer, .feature {
+  animation: slideIn 1s ease-out forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.horizontalSlide {
+  animation: slideInHorizontal 1s ease-out forwards;
+}
+
+@keyframes slideInHorizontal {
+  from {
+    opacity: 0;
+    transform: translateX(50px); 
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
